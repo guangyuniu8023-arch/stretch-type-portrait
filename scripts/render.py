@@ -230,8 +230,8 @@ def build_choreography(words: list[str], num_frames: int) -> list[TypeEvent]:
         ))
         events.append(TypeEvent(
             text=next_word(), start_f=f_at(0.67), end_f=f_at(0.80),
-            band="mid_right", style="script", sx=1.05, sy=1.18,
-            strobe=False, wipe_out=False, align_x=0.64, y_norm=0.64, font_size=128,
+            band="mid_right", style="script", sx=1.06, sy=1.12,
+            strobe=False, wipe_out=False, align_x=0.63, y_norm=0.64, font_size=142,
         ))
         events.append(TypeEvent(
             text=next_word(), start_f=f_at(0.69), end_f=f_at(0.80),
@@ -282,16 +282,28 @@ def render_stretched_glyph_sprite(
     font = ImageFont.truetype(str(fpath), font_size)
     tmp = Image.new("L", (16, 16), 0)
     td = ImageDraw.Draw(tmp)
-    stroke_w = 2 if style == "script" else (1 if style in ("tall_upper", "tall_lower") else 0)
+    # Keep Great Vibes copperplate calligraphy hairlines crisp (stroke_w=0) with generous padding so swashes/ascenders/descenders never clip
+    stroke_w = 1 if style in ("tall_upper", "tall_lower") else 0
     bb = td.textbbox((0, 0), disp, font=font, stroke_width=stroke_w)
-    pad = 24
+    pad = 64 if style == "script" else 24
     bw = max(16, (bb[2] - bb[0]) + pad * 2)
     bh = max(16, (bb[3] - bb[1]) + pad * 2)
 
     buf = Image.new("L", (bw, bh), 0)
     d = ImageDraw.Draw(buf)
     d.text((pad - bb[0], pad - bb[1]), disp, font=font, fill=255, stroke_width=stroke_w, stroke_fill=255)
-    cropped = buf.crop(buf.getbbox() or (0, 0, bw, bh))
+    tight = buf.getbbox()
+    if tight:
+        margin = 6 if style == "script" else 2
+        crop_box = (
+            max(0, tight[0] - margin),
+            max(0, tight[1] - margin),
+            min(bw, tight[2] + margin),
+            min(bh, tight[3] + margin),
+        )
+        cropped = buf.crop(crop_box)
+    else:
+        cropped = buf
 
     # Apply signature horizontal/vertical kinetic stretch
     tw = max(8, int(round(cropped.size[0] * sx)))
@@ -527,7 +539,7 @@ def run_render(cfg: dict[str, Any], out_dir: Path) -> dict[str, Any]:
     fonts = {
         "oswald": FONTS_DIR / "Oswald-Bold.ttf",
         "playfair": FONTS_DIR / "PlayfairDisplay-Black.ttf",
-        "script": FONTS_DIR / "LaBelleAurore.ttf",
+        "script": FONTS_DIR / "GreatVibes-Regular.ttf",
         "cjk": FONTS_DIR / "NotoSansSC-Bold.ttf",
     }
     for fp in fonts.values():

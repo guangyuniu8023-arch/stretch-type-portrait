@@ -82,7 +82,7 @@ python3 '<包相对路径>/scripts/render.py' --out 'outputs/stretch_type' --con
 - `references/params.md`：完整 JSON 参数表、编排节拍说明与错误码指南。
 - `assets/fonts/Oswald-Bold.ttf`：主体高窄紧凑无衬线拉伸字体。
 - `assets/fonts/PlayfairDisplay-Black.ttf`：高对比杂志衬线重音字体。
-- `assets/fonts/LaBelleAurore.ttf`：手写花体组合点缀字体。
+- `assets/fonts/GreatVibes-Regular.ttf`：优雅铜版花体书法点缀字体（还原参考片中段花体词槽，预留充足上下边距防止花体连笔裁切）。
 - `assets/fonts/NotoSansSC-Bold.ttf`：仅在用户明确指定中文文案时的字形兜底。
 - `assets/fonts/OFL.txt`：随包字体 SIL Open Font License 授权文本。
 
